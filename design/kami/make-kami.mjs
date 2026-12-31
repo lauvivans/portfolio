@@ -82,7 +82,7 @@ await sharp(
     { input: title.data, left, top },
     { input: tag.data, left, top: top + title.info.height + gap },
   ])
-  .webp({ quality: 92 })
+  .webp({ quality: 75 })
   .toFile(out);
 await preview(out, "kami");
 console.log(`kami: ${out} and ${Object.keys(icons).length} icons`);
