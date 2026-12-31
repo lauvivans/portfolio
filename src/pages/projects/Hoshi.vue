@@ -35,12 +35,12 @@ import {
       shapes and four moods that follow the screen</BulletItem
     >
     <BulletItem
-      >Built the API with Node.js, Express and PostgreSQL, and the interface
-      with plain HTML, CSS and JavaScript</BulletItem
+      >Built the interface with plain HTML, CSS and JavaScript, and the
+      database, API and login with Supabase</BulletItem
     >
     <BulletItem
-      >Developed accounts with hashed passwords and sessions kept in the
-      database</BulletItem
+      >Wrote the access rules in the PostgreSQL database, so a list is only open
+      to its owner and the people connected to them</BulletItem
     >
     <BulletItem
       >Developed the wishlists and the gift reservations, which two people can't
@@ -58,12 +58,11 @@ import {
 
   <Heading :level="4">Where you can access</Heading>
 
-  <Text
-    >Hoshi is a prototype and isn't online yet. The code is on GitHub, with the
-    steps to run it locally.</Text
+  <LinkMention href="https://hoshi.arualvivan.com" emoji="🌟"
+    >Hoshi</LinkMention
   >
 
-  <LinkMention href="https://github.com/lauvivans/hoshi" emoji="🌟"
+  <LinkMention href="https://github.com/lauvivans/hoshi" emoji="💻"
     >Hoshi on GitHub</LinkMention
   >
 </template>

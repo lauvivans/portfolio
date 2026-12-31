@@ -291,7 +291,7 @@ const metadata: IMetadata = {
         },
         Tags: {
           icon: "code",
-          value: ["JavaScript", "Node.js", "Express", "PostgreSQL"],
+          value: ["JavaScript", "Supabase", "PostgreSQL"],
         },
       },
     },
