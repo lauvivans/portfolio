@@ -16,6 +16,7 @@ import Volunteering from "@/pages/Volunteering.vue";
 import Yoko from "@/pages/projects/Yoko.vue";
 import Haru from "@/pages/projects/Haru.vue";
 import Gaku from "@/pages/projects/Gaku.vue";
+import Hoshi from "@/pages/projects/Hoshi.vue";
 
 const metadata: IMetadata = {
   user: {
@@ -167,7 +168,7 @@ const metadata: IMetadata = {
       },
       component: Projects,
       path: "/projects",
-      pages: ["kami", "yoko", "haru", "gaku"],
+      pages: ["kami", "yoko", "haru", "gaku", "hoshi"],
     },
     kami: {
       id: "kami",
@@ -268,6 +269,29 @@ const metadata: IMetadata = {
             "React router",
             "Cloudflare Workers",
           ],
+        },
+      },
+    },
+    hoshi: {
+      id: "hoshi",
+      title: "Hoshi",
+      component: Hoshi,
+      parentPage: "projects",
+      path: "/hoshi",
+      banner: {
+        path: "/banners/hoshi.webp",
+      },
+      icon: {
+        path: "/icons/hoshi.svg",
+      },
+      databaseInfo: {
+        Created: {
+          icon: "clock",
+          value: "Dec 2026",
+        },
+        Tags: {
+          icon: "code",
+          value: ["JavaScript", "Node.js", "Express", "PostgreSQL"],
         },
       },
     },
