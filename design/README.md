@@ -2,12 +2,13 @@
 
 Sources and scripts for the project page artwork in `public/`. Each script writes its files straight into `public/`, and running it again reproduces the committed files exactly, so `git status` stays clean unless a source changed.
 
-| Output                                              | Script               | Sources                                                         |
-| --------------------------------------------------- | -------------------- | --------------------------------------------------------------- |
-| `public/banners/kami.webp`                          | `kami/make-kami.mjs` | `kami/mascot-mug.png`, `fonts/OpenSans.ttf`                     |
-| `public/banners/haru.webp`, `public/icons/haru.svg` | `haru/make-haru.mjs` | the Haru repository's pixel art code, `fonts/PixelifySans.ttf`  |
-| `public/banners/yoko.webp`                          | `yoko/make-yoko.mjs` | `yoko/mascot.svg`, `fonts/Quicksand.ttf`                        |
-| `public/banners/gaku.webp`, `public/icons/gaku.svg` | `gaku/make-gaku.mjs` | the Gaku repository's prototype code, `fonts/JetBrainsMono.ttf` |
+| Output                                                | Script                 | Sources                                                                                               |
+| ----------------------------------------------------- | ---------------------- | ----------------------------------------------------------------------------------------------------- |
+| `public/banners/kami.webp`                            | `kami/make-kami.mjs`   | `kami/mascot-mug.png`, `fonts/OpenSans.ttf`                                                           |
+| `public/banners/haru.webp`, `public/icons/haru.svg`   | `haru/make-haru.mjs`   | the Haru repository's pixel art code, `fonts/PixelifySans.ttf`                                        |
+| `public/banners/yoko.webp`                            | `yoko/make-yoko.mjs`   | `yoko/mascot.svg`, `fonts/Quicksand.ttf`                                                              |
+| `public/banners/gaku.webp`, `public/icons/gaku.svg`   | `gaku/make-gaku.mjs`   | the Gaku repository's prototype code, `fonts/JetBrainsMono.ttf`                                       |
+| `public/banners/hoshi.webp`, `public/icons/hoshi.svg` | `hoshi/make-hoshi.mjs` | `public/art.svg` and `public/tokens.css` from the Hoshi repository, `fonts/ZenMaruGothic-*-latin.ttf` |
 
 The other images in `public/` are used as they are: `icons/kami.png` and `icons/yoko.svg` are the projects' mascots (see [Third-party elements](#third-party-elements)), and the other page banners and icons in `public/` were never part of the Canva design, so they are kept as they are.
 
@@ -22,6 +23,7 @@ npm run kami
 HARU_REPO=/path/to/haru npm run haru   # a local clone of github.com/lauvivans/haru
 npm run yoko
 GAKU_REPO=/path/to/gaku npm run gaku   # a local clone of github.com/lauvivans/gaku
+HOSHI_REPO=/path/to/hoshi npm run hoshi   # a local clone of github.com/lauvivans/hoshi
 ```
 
 `sharp` is pinned to an exact version: a new version can render text or encode WebP slightly differently, so after upgrading it, run every script and check the previews before committing the new files in `public/`.
@@ -68,16 +70,25 @@ Each run also saves previews in `design/out/` (ignored by Git): what the banner 
 - Background `--paper` with the page's dot grid. Title "Gaku" and "A personal study platform" (from the repository's README) in JetBrains Mono, the app's font.
 - Icon: the character without the dotted frame, which follows the page theme in the app.
 
+## Hoshi
+
+- The character comes from the app's `public/art.svg`, with the colors of its `public/tokens.css`. The script only reads those two files from `HOSHI_REPO`; it runs no code from there.
+- Banner: the `happy` mood, holding up a wish, on the `--night` background. The stars and the hanging paper strips (_tanzaku_) are drawn by the script, after the app's lists.
+- Title "Hoshi" and "A wishlist for friends and family" (after the repository's README) in Zen Maru Gothic Black and Medium, the app's font.
+- Icon: the `wish` mood, the one on the app's login screen.
+
 ## Third-party elements
 
-| Element                                   | Used in                                                      | Origin                                                                                                     | License                                                                                        |
-| ----------------------------------------- | ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| Open Sans                                 | Kami banner                                                  | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/opensans)                                     | SIL Open Font License 1.1, `fonts/OFL-opensans.txt`                                            |
-| Pixelify Sans                             | Haru banner                                                  | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/pixelifysans)                                 | SIL Open Font License 1.1, `fonts/OFL-pixelifysans.txt`                                        |
-| Quicksand                                 | Yoko banner                                                  | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/quicksand)                                    | SIL Open Font License 1.1, `fonts/OFL-quicksand.txt`                                           |
-| Mascot hugging the mug, mascot with bread | Kami banner (`kami/mascot-mug.png`), `public/icons/kami.png` | Stickers by Paula Lee, coffee shop pack on [Flaticon](https://www.flaticon.com/free-sticker/drink_7465398) | Flaticon license; credited on the Kami page through the banner and icon `author`/`link` fields |
-| Octopus mascot                            | Yoko banner (`yoko/mascot.svg`), `public/icons/yoko.svg`     | [Noto Emoji](https://github.com/googlefonts/noto-emoji) by Google, as modified for Yoko                    | Apache License 2.0                                                                             |
-| Haru sprites and world                    | Haru banner and icon                                         | Drawn in code in the Haru repository                                                                       | MIT (Haru repository)                                                                          |
-| JetBrains Mono                            | Gaku banner                                                  | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/jetbrainsmono)                                | SIL Open Font License 1.1, `fonts/OFL-jetbrainsmono.txt`                                       |
-| Gaku character and ghosts                 | Gaku banner and icon                                         | Drawn in code in the Gaku repository                                                                       | Same author as this site; the Gaku repository has no license file yet                          |
-| rough.js                                  | Gaku banner and icon (`roughjs` package)                     | [rough-stuff/rough](https://github.com/rough-stuff/rough)                                                  | MIT                                                                                            |
+| Element                                   | Used in                                                      | Origin                                                                                                                                             | License                                                                                        |
+| ----------------------------------------- | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Open Sans                                 | Kami banner                                                  | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/opensans)                                                                             | SIL Open Font License 1.1, `fonts/OFL-opensans.txt`                                            |
+| Pixelify Sans                             | Haru banner                                                  | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/pixelifysans)                                                                         | SIL Open Font License 1.1, `fonts/OFL-pixelifysans.txt`                                        |
+| Quicksand                                 | Yoko banner                                                  | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/quicksand)                                                                            | SIL Open Font License 1.1, `fonts/OFL-quicksand.txt`                                           |
+| Mascot hugging the mug, mascot with bread | Kami banner (`kami/mascot-mug.png`), `public/icons/kami.png` | Stickers by Paula Lee, coffee shop pack on [Flaticon](https://www.flaticon.com/free-sticker/drink_7465398)                                         | Flaticon license; credited on the Kami page through the banner and icon `author`/`link` fields |
+| Octopus mascot                            | Yoko banner (`yoko/mascot.svg`), `public/icons/yoko.svg`     | [Noto Emoji](https://github.com/googlefonts/noto-emoji) by Google, as modified for Yoko                                                            | Apache License 2.0                                                                             |
+| Haru sprites and world                    | Haru banner and icon                                         | Drawn in code in the Haru repository                                                                                                               | MIT (Haru repository)                                                                          |
+| JetBrains Mono                            | Gaku banner                                                  | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/jetbrainsmono)                                                                        | SIL Open Font License 1.1, `fonts/OFL-jetbrainsmono.txt`                                       |
+| Gaku character and ghosts                 | Gaku banner and icon                                         | Drawn in code in the Gaku repository                                                                                                               | Same author as this site; the Gaku repository has no license file yet                          |
+| rough.js                                  | Gaku banner and icon (`roughjs` package)                     | [rough-stuff/rough](https://github.com/rough-stuff/rough)                                                                                          | MIT                                                                                            |
+| Zen Maru Gothic                           | Hoshi banner                                                 | Latin subset from [`@fontsource/zen-maru-gothic`](https://www.npmjs.com/package/@fontsource/zen-maru-gothic) 5.3.2, its WOFF files unpacked to TTF | SIL Open Font License 1.1, `fonts/OFL-zenmarugothic.txt`                                       |
+| Hoshi character                           | Hoshi banner and icon                                        | Drawn in the Hoshi repository                                                                                                                      | MIT (Hoshi repository)                                                                         |

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="6 6 228 228">
+    <circle cx="120" cy="120" r="112" style="fill: #ffd25e"/>
+    <path d="M58 118C52 62 82 36 120 36C158 36 188 62 182 118L186 156Q170 166 152 160H88Q70 166 54 156Z" style="fill: #151a3a"/>
+    <path d="M44 202C60 180 84 170 104 168H136C156 170 180 180 196 202A112 112 0 0 1 44 202Z" style="fill: #f26d5b"/>
+    <path d="M108 148H132V170L120 192L108 170Z" style="fill: #f2bfa2"/>
+    <path d="M105 167L126 202M135 167L106 216" stroke-width="9" style="stroke: #fbfcff" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M69.6 220H170.4A112 112 0 0 1 69.6 220Z" style="fill: #151a3a"/>
+    <ellipse cx="120" cy="112" rx="50" ry="46" style="fill: #ffe2cc"/>
+    <path d="M66 114C60 66 92 46 120 46C148 46 180 66 174 114C168 102 162 95 158 91L150 99L140 89L126 98L112 88L98 99L86 91C76 97 70 105 66 114Z" style="fill: #151a3a"/>
+    <polygon points="160.0,57.0 164.4,65.9 174.3,67.4 167.1,74.3 168.8,84.1 160.0,79.5 151.2,84.1 152.9,74.3 145.7,67.4 155.6,65.9" stroke-width="3" stroke-linejoin="round" style="fill: #ff9583; stroke: #ff9583"/>
+    <ellipse cx="85" cy="134" rx="8" ry="5" style="fill: #ff9d8c"/>
+    <ellipse cx="155" cy="134" rx="8" ry="5" style="fill: #ff9d8c"/>
+    <path d="M90 119Q99 127 108 119M132 119Q141 127 150 119" stroke-width="4" style="stroke: #151a3a" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M112 137Q120 144 128 137" stroke-width="3.5" style="stroke: #151a3a" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M66 206L108 182L116 202L88 222ZM174 206L132 182L124 202L152 222Z" style="fill: #d04f40"/>
+    <path d="M119 208C108 206 106 192 111 182Q115 170 119 170ZM121 208C132 206 134 192 129 182Q125 170 121 170Z" style="fill: #ffe2cc"/>
+</svg>

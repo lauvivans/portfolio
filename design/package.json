@@ -1,13 +1,14 @@
 {
   "name": "portfolio-design",
   "private": true,
-  "description": "Generates the project banners and the Haru and Gaku icons in public/",
+  "description": "Generates the project banners and the Haru, Gaku and Hoshi icons in public/",
   "type": "module",
   "scripts": {
     "kami": "node kami/make-kami.mjs",
     "haru": "node haru/make-haru.mjs",
     "yoko": "node yoko/make-yoko.mjs",
-    "gaku": "node gaku/make-gaku.mjs"
+    "gaku": "node gaku/make-gaku.mjs",
+    "hoshi": "node hoshi/make-hoshi.mjs"
   },
   "dependencies": {
     "roughjs": "4.6.6",
