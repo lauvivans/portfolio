@@ -6,12 +6,12 @@ Sources and scripts for the project page artwork in `public/`. Each script write
 | ----------------------------------------------------- | ---------------------- | -------------------------------------------------------------------------------------------------- |
 | `public/banners/kami.webp`                            | `kami/make-kami.mjs`   | `kami/mascot-mug.png`, `fonts/OpenSans.ttf`                                                        |
 | `public/banners/haru.webp`, `public/icons/haru.svg`   | `haru/make-haru.mjs`   | the Haru repository's pixel art code, `fonts/PixelifySans.ttf`                                     |
-| `public/banners/yoko.webp`                            | `yoko/make-yoko.mjs`   | `yoko/mascot.svg`, `fonts/Quicksand.ttf`                                                           |
+| `public/banners/yoko.webp`, `public/icons/yoko.svg`   | `yoko/make-yoko.mjs`   | `design/` from the Yoko repository, `fonts/Quicksand.ttf`                                          |
 | `public/banners/gaku.webp`, `public/icons/gaku.svg`   | `gaku/make-gaku.mjs`   | `design/` from the Gaku repository, `fonts/JetBrainsMono.ttf`                                      |
 | `public/banners/hoshi.webp`, `public/icons/hoshi.svg` | `hoshi/make-hoshi.mjs` | `public/art.svg` and `src/tokens.css` from the Hoshi repository, `fonts/ZenMaruGothic-*-latin.ttf` |
 | `public/banners/kura.webp`, `public/icons/kura.svg`   | `kura/make-kura.mjs`   | `design/` from the Kura repository, `fonts/Quicksand.ttf`                                          |
 
-The other images in `public/` are used as they are: `icons/kami.png` and `icons/yoko.svg` are the projects' mascots (see [Third-party elements](#third-party-elements)), and the other page banners and icons in `public/` were never part of the Canva design, so they are kept as they are.
+The other images in `public/` are used as they are: `icons/kami.png` is Kami's mascot (see [Third-party elements](#third-party-elements)), and the other page banners and icons in `public/` were never part of the Canva design, so they are kept as they are.
 
 ## Generate
 
@@ -22,7 +22,7 @@ cd design
 npm install
 npm run kami
 HARU_REPO=/path/to/haru npm run haru   # a local clone of github.com/lauvivans/haru
-npm run yoko
+YOKO_REPO=/path/to/yoko npm run yoko   # a local clone of github.com/lauvivans/yoko
 GAKU_REPO=/path/to/gaku npm run gaku   # a local clone of github.com/lauvivans/gaku
 HOSHI_REPO=/path/to/hoshi npm run hoshi   # a local clone of github.com/lauvivans/hoshi
 KURA_REPO=/path/to/kura npm run kura   # a local clone of github.com/lauvivans/kura
@@ -60,9 +60,9 @@ Each run also saves previews in `design/out/` (ignored by Git): what the banner 
 
 ## Yoko
 
-- After the hero of Yoko's landing page: the mascot tilted -8°, "Yoko!" and the headline "Your days, in one place." with "in one place." on the blue highlight.
-- Yoko's light theme tokens: background `--bg-surface` `#e4e6e7`, text `--text-color-default` `#262626`, highlight `--blue` `#b5e0ff`. Quicksand Bold.
-- `yoko/mascot.svg` is a copy of `client/public/mascot.svg` from the Yoko repository.
+- Drawn by the design source in the Yoko repository (`design/`): `yoko.js` gives Yoko and the little octopus, in the light theme of `tokens.css`. The script runs that code, so point `YOKO_REPO` only at a clone you trust.
+- Banner: after the hero of Yoko's landing page, with the headline "Your days, in one place." and "in one place." on the blue highlight. Quicksand Bold.
+- Icon: Yoko's `design/logo.svg`, the little octopus, with a width and height added.
 
 ## Gaku
 
@@ -93,7 +93,7 @@ Each run also saves previews in `design/out/` (ignored by Git): what the banner 
 | Pixelify Sans                             | Haru banner                                                  | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/pixelifysans)                                                                         | SIL Open Font License 1.1, `fonts/OFL-pixelifysans.txt`                                        |
 | Quicksand                                 | Yoko and Kura banners                                        | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/quicksand)                                                                            | SIL Open Font License 1.1, `fonts/OFL-quicksand.txt`                                           |
 | Mascot hugging the mug, mascot with bread | Kami banner (`kami/mascot-mug.png`), `public/icons/kami.png` | Stickers by Paula Lee, coffee shop pack on [Flaticon](https://www.flaticon.com/free-sticker/drink_7465398)                                         | Flaticon license; credited on the Kami page through the banner and icon `author`/`link` fields |
-| Octopus mascot                            | Yoko banner (`yoko/mascot.svg`), `public/icons/yoko.svg`     | [Noto Emoji](https://github.com/googlefonts/noto-emoji) by Google, as modified for Yoko                                                            | Apache License 2.0                                                                             |
+| Yoko and the little octopus               | Yoko banner and icon                                         | Drawn in code in the Yoko repository                                                                                                               | MIT (Yoko repository)                                                                          |
 | Haru sprites and world                    | Haru banner and icon                                         | Drawn in code in the Haru repository                                                                                                               | MIT (Haru repository)                                                                          |
 | JetBrains Mono                            | Gaku banner                                                  | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/jetbrainsmono)                                                                        | SIL Open Font License 1.1, `fonts/OFL-jetbrainsmono.txt`                                       |
 | Gaku character                            | Gaku banner and icon                                         | Drawn in code in the Gaku repository                                                                                                               | Same author as this site; the Gaku repository has no license file yet                          |

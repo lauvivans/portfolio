@@ -1,17 +1,51 @@
-// Yoko banner after the landing hero: the mascot tilted -8deg, "Yoko!" and
+// Yoko banner and icon, from Yoko's design source (design/ in the Yoko repository, path in YOKO_REPO).
+// The banner follows the landing hero: Yoko and the little octopus, "Yoko!" and
 // "Your days, in one place." with "in one place." on the blue highlight.
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
 import { sharp, fonts, publicDir, W, H, preview, inkBox } from "../lib.mjs";
 
 const out = `${publicDir}/banners/yoko.webp`;
 const font = `${fonts}/Quicksand.ttf`;
-// Yoko's light theme tokens: --bg-surface, --text-color-default, --blue, --text-color-on-color
-const T = {
-  surface: "#e4e6e7",
-  text: "#262626",
-  blue: "#b5e0ff",
-  onColor: "#1a1a1a",
+
+const YOKO = process.env.YOKO_REPO;
+if (!YOKO)
+  throw new Error("Set YOKO_REPO to a local clone of the Yoko repository");
+const DESIGN = `${YOKO}/design`;
+
+// Light theme tokens (the first value of each name is the light one).
+const tokens = {};
+for (const [, name, value] of readFileSync(
+  `${DESIGN}/tokens.css`,
+  "utf8",
+).matchAll(/(--[\w-]+):\s*([^;]+);/g))
+  tokens[name] ??= value.trim();
+const color = (name) => {
+  const value = tokens[name]?.replace(/^var\((--[\w-]+)\)$/, (_, n) =>
+    color(n),
+  );
+  if (!value?.startsWith("#"))
+    throw new Error(`No color ${name} in Yoko's tokens.css`);
+  return value;
 };
+const T = {
+  surface: color("--bg-surface"),
+  text: color("--text-color-default"),
+  blue: color("--blue"),
+  onColor: color("--text-color-on-color"),
+};
+
+// yoko.js is a browser script: it puts YokoCharacter on window and fills the page's [data-yoko] elements.
+globalThis.window = globalThis;
+globalThis.document = { querySelectorAll: () => [] };
+await import(pathToFileURL(`${DESIGN}/yoko.js`).href);
+
+// Icon: Yoko's logo, the little octopus. The root needs a size, or the page title shows it 0px wide.
+const logo = readFileSync(`${DESIGN}/logo.svg`, "utf8").trim();
+writeFileSync(
+  `${publicDir}/icons/yoko.svg`,
+  `${logo.replace("<svg ", '<svg width="200" height="200" ')}\n`,
+);
 
 // Untrimmed, so pieces with the same size share a baseline; inkBox gives where the ink sits.
 async function text(str, weight, size, color) {
@@ -36,16 +70,19 @@ async function text(str, weight, size, color) {
   };
 }
 
-// mascot.svg is a copy of Yoko's client/public/mascot.svg.
-const src = readFileSync(`${import.meta.dirname}/mascot.svg`, "utf8");
-const inner = src.slice(
-  src.indexOf(">", src.indexOf("<svg")) + 1,
-  src.lastIndexOf("</svg>"),
+// Yoko and the little octopus, in the drawing's own proportions.
+const FIG_H = 204;
+const duo = globalThis.YokoCharacter.duo("calm").replace(
+  /var\((--[\w-]+)\)/g,
+  (_, name) => color(name),
 );
-const M = 210;
-const mascotSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${M}" height="${M}" viewBox="0 0 128 128"><g transform="rotate(-8 64 64)">${inner}</g></svg>`;
-const mascot = await sharp(Buffer.from(mascotSvg), { density: 300 })
-  .resize(M, M)
+const [, , vbW, vbH] = duo
+  .match(/viewBox="([^"]+)"/)[1]
+  .split(" ")
+  .map(Number);
+const FIG_W = Math.round((FIG_H * vbW) / vbH);
+const figure = await sharp(Buffer.from(duo), { density: 300 })
+  .resize(FIG_W, FIG_H)
   .png()
   .toBuffer();
 
@@ -63,11 +100,11 @@ const chip = Buffer.from(
   `<svg xmlns="http://www.w3.org/2000/svg" width="${chipW}" height="${chipH}"><rect width="${chipW}" height="${chipH}" rx="${Math.round(5 * k)}" fill="${T.blue}"/></svg>`,
 );
 
-// Mascot | title over tagline, centered a bit right of the middle (the page icon covers the bottom left).
+// Figure | title over tagline, centered a bit right of the middle (the page icon covers the bottom left).
 const gap = 36;
-const groupW = M + gap + Math.max(title.ink.w, lead.ink.w + 14 + chipW);
+const groupW = FIG_W + gap + Math.max(title.ink.w, lead.ink.w + 14 + chipW);
 const left = Math.round(1040 - groupW / 2);
-const textLeft = left + M + gap;
+const textLeft = left + FIG_W + gap;
 const titleTop = 232;
 const leadTop = titleTop + title.ink.h + 30 - lead.ink.top;
 const chipLeft = textLeft + lead.ink.w + 14;
@@ -76,7 +113,7 @@ await sharp({
   create: { width: W, height: H, channels: 3, background: T.surface },
 })
   .composite([
-    { input: mascot, left, top: Math.round(H / 2 - M / 2) - 4 },
+    { input: figure, left, top: Math.round(H / 2 - FIG_H / 2) },
     {
       input: title.buf,
       left: textLeft - title.ink.left,
@@ -89,4 +126,4 @@ await sharp({
   .webp({ quality: 92 })
   .toFile(out);
 await preview(out, "yoko");
-console.log(`yoko: ${out}`);
+console.log(`yoko: ${out}, ${publicDir}/icons/yoko.svg`);
