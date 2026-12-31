@@ -1,5 +1,5 @@
 // Hoshi banner and icon, from the app's own drawing and tokens (public/art.svg and
-// public/tokens.css in the Hoshi repository, path in HOSHI_REPO).
+// src/tokens.css in the Hoshi repository, path in HOSHI_REPO).
 import { readFileSync, writeFileSync } from "node:fs";
 import { sharp, fonts, publicDir, W, H, trimmed, preview } from "../lib.mjs";
 
@@ -7,15 +7,15 @@ const HOSHI = process.env.HOSHI_REPO;
 if (!HOSHI)
   throw new Error("Set HOSHI_REPO to a local clone of the Hoshi repository");
 const read = (file) =>
-  readFileSync(`${HOSHI}/public/${file}`, "utf8").replaceAll("\r\n", "\n");
+  readFileSync(`${HOSHI}/${file}`, "utf8").replaceAll("\r\n", "\n");
 
-const css = read("tokens.css");
+const css = read("src/tokens.css");
 const token = (name) => {
   const value = css.match(new RegExp(`${name}:\\s*(#[0-9a-f]{6});`))?.[1];
   if (!value) throw new Error(`No color ${name} in Hoshi's tokens.css`);
   return value;
 };
-const art = read("art.svg").replace(/var\((--[\w-]+)\)/g, (_, name) =>
+const art = read("public/art.svg").replace(/var\((--[\w-]+)\)/g, (_, name) =>
   token(name),
 );
 const pick = (pattern, name) => {

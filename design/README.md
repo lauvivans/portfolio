@@ -2,13 +2,13 @@
 
 Sources and scripts for the project page artwork in `public/`. Each script writes its files straight into `public/`, and running it again reproduces the committed files exactly, so `git status` stays clean unless a source changed.
 
-| Output                                                | Script                 | Sources                                                                                               |
-| ----------------------------------------------------- | ---------------------- | ----------------------------------------------------------------------------------------------------- |
-| `public/banners/kami.webp`                            | `kami/make-kami.mjs`   | `kami/mascot-mug.png`, `fonts/OpenSans.ttf`                                                           |
-| `public/banners/haru.webp`, `public/icons/haru.svg`   | `haru/make-haru.mjs`   | the Haru repository's pixel art code, `fonts/PixelifySans.ttf`                                        |
-| `public/banners/yoko.webp`                            | `yoko/make-yoko.mjs`   | `yoko/mascot.svg`, `fonts/Quicksand.ttf`                                                              |
-| `public/banners/gaku.webp`, `public/icons/gaku.svg`   | `gaku/make-gaku.mjs`   | the Gaku repository's prototype code, `fonts/JetBrainsMono.ttf`                                       |
-| `public/banners/hoshi.webp`, `public/icons/hoshi.svg` | `hoshi/make-hoshi.mjs` | `public/art.svg` and `public/tokens.css` from the Hoshi repository, `fonts/ZenMaruGothic-*-latin.ttf` |
+| Output                                                | Script                 | Sources                                                                                            |
+| ----------------------------------------------------- | ---------------------- | -------------------------------------------------------------------------------------------------- |
+| `public/banners/kami.webp`                            | `kami/make-kami.mjs`   | `kami/mascot-mug.png`, `fonts/OpenSans.ttf`                                                        |
+| `public/banners/haru.webp`, `public/icons/haru.svg`   | `haru/make-haru.mjs`   | the Haru repository's pixel art code, `fonts/PixelifySans.ttf`                                     |
+| `public/banners/yoko.webp`                            | `yoko/make-yoko.mjs`   | `yoko/mascot.svg`, `fonts/Quicksand.ttf`                                                           |
+| `public/banners/gaku.webp`, `public/icons/gaku.svg`   | `gaku/make-gaku.mjs`   | the Gaku repository's prototype code, `fonts/JetBrainsMono.ttf`                                    |
+| `public/banners/hoshi.webp`, `public/icons/hoshi.svg` | `hoshi/make-hoshi.mjs` | `public/art.svg` and `src/tokens.css` from the Hoshi repository, `fonts/ZenMaruGothic-*-latin.ttf` |
 
 The other images in `public/` are used as they are: `icons/kami.png` and `icons/yoko.svg` are the projects' mascots (see [Third-party elements](#third-party-elements)), and the other page banners and icons in `public/` were never part of the Canva design, so they are kept as they are.
 
@@ -72,7 +72,7 @@ Each run also saves previews in `design/out/` (ignored by Git): what the banner 
 
 ## Hoshi
 
-- The character comes from the app's `public/art.svg`, with the colors of its `public/tokens.css`. The script only reads those two files from `HOSHI_REPO`; it runs no code from there.
+- The character comes from the app's `public/art.svg`, with the colors of its `src/tokens.css`. The script only reads those two files from `HOSHI_REPO`; it runs no code from there.
 - Banner: the `happy` mood, holding up a wish, on the `--night` background. The stars and the hanging paper strips (_tanzaku_) are drawn by the script, after the app's lists.
 - Title "Hoshi" and "A wishlist for friends and family" (after the repository's README) in Zen Maru Gothic Black and Medium, the app's font.
 - Icon: the `wish` mood, the one on the app's login screen.
