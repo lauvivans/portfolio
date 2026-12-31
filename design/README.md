@@ -7,8 +7,9 @@ Sources and scripts for the project page artwork in `public/`. Each script write
 | `public/banners/kami.webp`                            | `kami/make-kami.mjs`   | `kami/mascot-mug.png`, `fonts/OpenSans.ttf`                                                        |
 | `public/banners/haru.webp`, `public/icons/haru.svg`   | `haru/make-haru.mjs`   | the Haru repository's pixel art code, `fonts/PixelifySans.ttf`                                     |
 | `public/banners/yoko.webp`                            | `yoko/make-yoko.mjs`   | `yoko/mascot.svg`, `fonts/Quicksand.ttf`                                                           |
-| `public/banners/gaku.webp`, `public/icons/gaku.svg`   | `gaku/make-gaku.mjs`   | the Gaku repository's prototype code, `fonts/JetBrainsMono.ttf`                                    |
+| `public/banners/gaku.webp`, `public/icons/gaku.svg`   | `gaku/make-gaku.mjs`   | `design/` from the Gaku repository, `fonts/JetBrainsMono.ttf`                                      |
 | `public/banners/hoshi.webp`, `public/icons/hoshi.svg` | `hoshi/make-hoshi.mjs` | `public/art.svg` and `src/tokens.css` from the Hoshi repository, `fonts/ZenMaruGothic-*-latin.ttf` |
+| `public/banners/kura.webp`, `public/icons/kura.svg`   | `kura/make-kura.mjs`   | `design/` from the Kura repository, `fonts/Quicksand.ttf`                                          |
 
 The other images in `public/` are used as they are: `icons/kami.png` and `icons/yoko.svg` are the projects' mascots (see [Third-party elements](#third-party-elements)), and the other page banners and icons in `public/` were never part of the Canva design, so they are kept as they are.
 
@@ -24,6 +25,7 @@ HARU_REPO=/path/to/haru npm run haru   # a local clone of github.com/lauvivans/h
 npm run yoko
 GAKU_REPO=/path/to/gaku npm run gaku   # a local clone of github.com/lauvivans/gaku
 HOSHI_REPO=/path/to/hoshi npm run hoshi   # a local clone of github.com/lauvivans/hoshi
+KURA_REPO=/path/to/kura npm run kura   # a local clone of github.com/lauvivans/kura
 ```
 
 `sharp` is pinned to an exact version: a new version can render text or encode WebP slightly differently, so after upgrading it, run every script and check the previews before committing the new files in `public/`.
@@ -64,11 +66,11 @@ Each run also saves previews in `design/out/` (ignored by Git): what the banner 
 
 ## Gaku
 
-- Drawn by the prototype's own code in the Gaku repository (`docs/prototypes/platform`): `src/mascot.ts` gives the SVG of the character and her ghost, and the script redraws the inked shapes with rough.js using the seeds and options of `src/sketch.ts`, so the line matches the prototype. The styles come from `mascot.css` and the light theme of `tokens.css`, and the "ink" and "sketch" filters are copied from `sketch.ts`.
+- Drawn by the design source in the Gaku repository (`design/`): `src/mascot.ts` gives the SVG of the character, and the script redraws the inked shapes with rough.js using the seeds and options of `src/sketch.ts`, so the line matches the design. The styles come from `mascot.css` and the light theme of `tokens.css`, and the "ink" filter is copied from `sketch.ts`.
 - As with Haru, the script runs the code in `GAKU_REPO`, so point it only at a clone you trust.
-- Default mode: responsible, with the sky ghost. `npm run gaku -- <mode>` draws another one (`tired`, `anxious`, `procrastinating`, `proud`, `focused`, `chaotic`).
+- The character stands alone, as on Gaku's landing page and home. Default mode: responsible. `npm run gaku -- <mode>` draws another one (`tired`, `anxious`, `lazy`, `proud`, `focused`, `chaotic`).
 - Background `--paper` with the page's dot grid. Title "Gaku" and "A personal study platform" (from the repository's README) in JetBrains Mono, the app's font.
-- Icon: the character without the dotted frame, which follows the page theme in the app.
+- Icon: Gaku's `design/favicon.svg`, with a width and height added.
 
 ## Hoshi
 
@@ -77,18 +79,25 @@ Each run also saves previews in `design/out/` (ignored by Git): what the banner 
 - Title "Hoshi" and "A wishlist for friends and family" (after the repository's README) in Zen Maru Gothic Black and Medium, the app's font.
 - Icon: the `wish` mood, the one on the app's login screen.
 
+## Kura
+
+- Drawn by the prototype in the Kura repository (`design/`): `kura.js` gives the character and `tiles.js` the home icons, with the light theme of `tokens.css`. The script runs that code, so point `KURA_REPO` only at a clone you trust.
+- Banner: after the app's home, the round portrait and the icon tiles on `--bg-page`. Title "Kura" and "Everything you want to see, read and visit" (after the prototype's page about the character) in Quicksand, the app's font.
+- Icon: the character's own tile on the home.
+
 ## Third-party elements
 
 | Element                                   | Used in                                                      | Origin                                                                                                                                             | License                                                                                        |
 | ----------------------------------------- | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | Open Sans                                 | Kami banner                                                  | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/opensans)                                                                             | SIL Open Font License 1.1, `fonts/OFL-opensans.txt`                                            |
 | Pixelify Sans                             | Haru banner                                                  | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/pixelifysans)                                                                         | SIL Open Font License 1.1, `fonts/OFL-pixelifysans.txt`                                        |
-| Quicksand                                 | Yoko banner                                                  | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/quicksand)                                                                            | SIL Open Font License 1.1, `fonts/OFL-quicksand.txt`                                           |
+| Quicksand                                 | Yoko and Kura banners                                        | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/quicksand)                                                                            | SIL Open Font License 1.1, `fonts/OFL-quicksand.txt`                                           |
 | Mascot hugging the mug, mascot with bread | Kami banner (`kami/mascot-mug.png`), `public/icons/kami.png` | Stickers by Paula Lee, coffee shop pack on [Flaticon](https://www.flaticon.com/free-sticker/drink_7465398)                                         | Flaticon license; credited on the Kami page through the banner and icon `author`/`link` fields |
 | Octopus mascot                            | Yoko banner (`yoko/mascot.svg`), `public/icons/yoko.svg`     | [Noto Emoji](https://github.com/googlefonts/noto-emoji) by Google, as modified for Yoko                                                            | Apache License 2.0                                                                             |
 | Haru sprites and world                    | Haru banner and icon                                         | Drawn in code in the Haru repository                                                                                                               | MIT (Haru repository)                                                                          |
 | JetBrains Mono                            | Gaku banner                                                  | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/jetbrainsmono)                                                                        | SIL Open Font License 1.1, `fonts/OFL-jetbrainsmono.txt`                                       |
-| Gaku character and ghosts                 | Gaku banner and icon                                         | Drawn in code in the Gaku repository                                                                                                               | Same author as this site; the Gaku repository has no license file yet                          |
-| rough.js                                  | Gaku banner and icon (`roughjs` package)                     | [rough-stuff/rough](https://github.com/rough-stuff/rough)                                                                                          | MIT                                                                                            |
+| Gaku character                            | Gaku banner and icon                                         | Drawn in code in the Gaku repository                                                                                                               | Same author as this site; the Gaku repository has no license file yet                          |
+| rough.js                                  | Gaku banner (`roughjs` package)                              | [rough-stuff/rough](https://github.com/rough-stuff/rough)                                                                                          | MIT                                                                                            |
 | Zen Maru Gothic                           | Hoshi banner                                                 | Latin subset from [`@fontsource/zen-maru-gothic`](https://www.npmjs.com/package/@fontsource/zen-maru-gothic) 5.3.2, its WOFF files unpacked to TTF | SIL Open Font License 1.1, `fonts/OFL-zenmarugothic.txt`                                       |
 | Hoshi character                           | Hoshi banner and icon                                        | Drawn in the Hoshi repository                                                                                                                      | MIT (Hoshi repository)                                                                         |
+| Kura character and tiles                  | Kura banner and icon                                         | Drawn in code in the Kura repository                                                                                                               | Same author as this site; the Kura repository has no license file yet                          |
