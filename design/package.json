@@ -1,7 +1,7 @@
 {
   "name": "portfolio-design",
   "private": true,
-  "description": "Generates the project banners and the Haru, Yoko, Gaku, Hoshi and Kura icons in public/",
+  "description": "Generates the project banners and the page icons in public/",
   "type": "module",
   "scripts": {
     "kami": "node kami/make-kami.mjs",

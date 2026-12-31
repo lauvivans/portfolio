@@ -1,88 +1,88 @@
-// Kami banner: the mascot hugging the mug (Paula Lee's sticker), "KAMI" and the tagline.
+// Kami banner and the page icons: the character from the Kami repository, having coffee.
+import { writeFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
 import { sharp, fonts, publicDir, W, H, preview, trimmed } from "../lib.mjs";
 
+const repo = process.env.KAMI_REPO ?? `${import.meta.dirname}/../../../kami`;
+const { scenes, icon, textured, BACKGROUND, TABLE, TABLE_Y, INK } =
+  await import(
+    pathToFileURL(`${repo}/docs/design/kami-character/kami.mjs`).href
+  );
+
+// Icon file → scene
+const icons = {
+  kami: "mug",
+  about: "togo",
+  writing: "book",
+  certifications: "latte",
+  college: "nap",
+  contact: "two",
+  courses: "press",
+  events: "iced",
+  freelance: "laptop",
+  "honors-and-awards": "tower",
+  publications: "sip",
+  volunteering: "cake",
+  projects: "moka",
+};
+await Promise.all(
+  Object.entries(icons).map(async ([file, scene]) =>
+    writeFileSync(
+      `${publicDir}/icons/${file}.png`,
+      await sharp(Buffer.from(icon(scene)), { density: 144 })
+        .resize(512, 512)
+        .png({ palette: true })
+        .toBuffer(),
+    ),
+  ),
+);
+
+const text = async (content, weight, size) =>
+  trimmed(
+    await sharp({
+      text: {
+        text: `<span weight="${weight}" foreground="${INK}">${content}</span>`,
+        font: `Open Sans ${size}`,
+        fontfile: `${fonts}/OpenSans.ttf`,
+        dpi: 72,
+        rgba: true,
+      },
+    })
+      .png()
+      .toBuffer(),
+  );
+const title = await text("Kami", 700, 120);
+const tag = await text("Your notion-based portfolio builder", 600, 36);
+
+// Kami sits at a table that runs along the whole banner, with the text on her right.
+const scale = 0.66;
+const x = 500;
+const y = 186;
+const tableTop = y + TABLE_Y * scale;
+const art =
+  `<g transform="translate(${x} ${y}) scale(${scale})">${scenes.mug()}</g>` +
+  `<path d="M-10 ${tableTop}H${W + 10}V${H + 10}H-10Z" fill="${TABLE}"/>`;
+const gap = 26;
+const left = Math.round(x + 400 * scale + 14);
+const top = Math.round(306 - (title.info.height + gap + tag.info.height) / 2);
+
 const out = `${publicDir}/banners/kami.webp`;
-const bg = { r: 233, g: 226, b: 217 };
-const font = `${fonts}/OpenSans.ttf`;
-
-// Renders big, trims to the glyph box, then scales down to the target height so edges stay sharp.
-async function text(markup, boxH, targetH) {
-  const big = await sharp({
-    text: {
-      text: markup,
-      font: "Open Sans",
-      fontfile: font,
-      width: 4000,
-      height: boxH,
-      rgba: true,
-    },
-  })
-    .png()
-    .toBuffer();
-  const { data, info } = await trimmed(big);
-  const w = Math.round((info.width * targetH) / info.height);
-  return {
-    buf: await sharp(data).resize(w, targetH).png().toBuffer(),
-    w,
-    h: targetH,
-  };
-}
-
-// mascot-mug.png is the mascot as cut from the first banner. The legs ran off its bottom edge,
-// so they fade out here instead of ending in a hard cut.
-const { data, info } = await sharp(`${import.meta.dirname}/mascot-mug.png`)
-  .ensureAlpha()
-  .raw()
-  .toBuffer({ resolveWithObject: true });
-const fadeTop = 440;
-const fadeX = 222; // the legs sit left of the mug, near the bottom
-for (let y = fadeTop; y < info.height; y++) {
-  const a = 1 - (y - fadeTop) / (info.height - fadeTop);
-  for (let x = 0; x < fadeX; x++)
-    data[(y * info.width + x) * 4 + 3] = Math.round(255 * a);
-}
-// A letter of the first banner's text sits right of the handle: hide it behind a feathered box so no seam shows.
-const box = { x0: 700, x1: 738, y0: 360, y1: 394 };
-const f = 5;
-for (let y = box.y0 - f; y < box.y1 + f; y++)
-  for (let x = box.x0 - f; x < Math.min(info.width, box.x1 + f); x++) {
-    const d = Math.max(box.x0 - x, x - box.x1, box.y0 - y, y - box.y1, 0);
-    const i = (y * info.width + x) * 4 + 3;
-    data[i] = Math.round(data[i] * Math.min(1, d / f));
-  }
-const mascotH = 200;
-const mascotW = Math.round((info.width * mascotH) / info.height);
-const mascot = await sharp(data, { raw: info })
-  .resize(mascotW, mascotH)
-  .png()
-  .toBuffer();
-
-const title = await text(
-  '<span weight="600" foreground="#000000">KAMI</span>',
-  1200,
-  92,
-);
-const tag = await text(
-  '<span foreground="#000000">Your notion-based portfolio builder</span>',
-  300,
-  30,
-);
-
-// Mascot | title over tagline, centered a bit right of the middle (the page icon covers the bottom left).
-const gap = 28;
-const groupW = mascotW + gap + Math.max(title.w, tag.w);
-const left = Math.round(1040 - groupW / 2);
-const mascotTop = Math.round(H / 2 - mascotH / 2);
-const textTop = Math.round(H / 2 - (title.h + 16 + tag.h) / 2) + 6;
-const textLeft = left + mascotW + gap;
-
-await sharp({ create: { width: W, height: H, channels: 3, background: bg } })
+await sharp(
+  Buffer.from(
+    textured(
+      W,
+      H,
+      [0, 0, W, H],
+      `<rect width="${W}" height="${H}" fill="${BACKGROUND}"/>`,
+      art,
+    ),
+  ),
+)
   .composite([
-    { input: mascot, left, top: mascotTop },
-    { input: title.buf, left: textLeft, top: textTop },
-    { input: tag.buf, left: textLeft - 2, top: textTop + title.h + 16 },
+    { input: title.data, left, top },
+    { input: tag.data, left, top: top + title.info.height + gap },
   ])
-  .webp({ quality: 90 })
+  .webp({ quality: 92 })
   .toFile(out);
 await preview(out, "kami");
-console.log(`kami: ${out}`);
+console.log(`kami: ${out} and ${Object.keys(icons).length} icons`);
