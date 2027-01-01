@@ -9,57 +9,12 @@ const { scenes, icon, textured, recolor, BACKGROUND, TABLE, TABLE_Y, INK } =
     pathToFileURL(`${repo}/docs/design/kami-character/kami.mjs`).href
   );
 
-// This site's version of her, for the icons: wavy light brown hair and lighter skin. The banner keeps the original.
+// This site's colors for her, used in the icons. The banner keeps the original ones.
 const colors = {
   hair: "#8f5a36",
   hairLight: "#b17a50",
   skin: "#dd9a74",
   skinShade: "#b97453",
-};
-
-// Wavy hair behind her head and shoulders: round on top, then a wave down each side. The sides are
-// out of step, so they don't mirror each other.
-const wave = (y, size, offset) =>
-  size * Math.sin(((y - 105) / 60) * 2 * Math.PI + offset);
-const edge = (y) =>
-  y < 132
-    ? 89 * Math.sqrt(Math.max(0, 1 - ((132 - y) / 85.7) ** 2))
-    : 89 + (y - 132) * 0.13;
-const points = (from, to, x) => {
-  const list = [];
-  for (let y = from; y <= to; y += 2) list.push(`${x(y).toFixed(1)} ${y}`);
-  return list;
-};
-const side = (dir, offset) =>
-  points(46, 300, (y) => {
-    const grow = Math.min(1, Math.max(0, (y - 105) / 70));
-    return 200 + dir * (edge(y) + grow * wave(y, 9, offset));
-  });
-const strand = (dir, offset, x, from, to) =>
-  "M" +
-  points(
-    from,
-    to,
-    (y) => 200 + dir * (x + 0.13 * (y - from) + wave(y, 7, offset)),
-  ).join("L");
-const strands = [
-  [-1, 0],
-  [1, 0.9],
-].flatMap(([dir, offset]) => [
-  strand(dir, offset, 66, 122, 274),
-  strand(dir, offset, 78, 190, 284),
-]);
-const wavyHair =
-  `<path d="M${[...side(-1, 0), ...side(1, 0.9).reverse()].join("L")}Z" fill="${colors.hair}"/>` +
-  `<path d="${strands.join("")}" fill="none" stroke="${colors.hairLight}" stroke-width="4" stroke-linecap="round"/>`;
-
-// Swaps the straight hair of the original (its shape and the light strands drawn right after it).
-const straightHair =
-  /<path d="M200 54[^"]*" fill="[^"]*" class="hair"\s*\/><path [^>]*\/>/g;
-const ours = (svg) => {
-  if (!svg.match(straightHair))
-    throw new Error("Kami's hair changed: update straightHair");
-  return recolor(svg.replace(straightHair, wavyHair), colors);
 };
 
 // Icon file → scene
@@ -82,7 +37,7 @@ await Promise.all(
   Object.entries(icons).map(async ([file, scene]) =>
     writeFileSync(
       `${publicDir}/icons/${file}.png`,
-      await sharp(Buffer.from(ours(icon(scene))), { density: 144 })
+      await sharp(Buffer.from(recolor(icon(scene), colors)), { density: 144 })
         .resize(512, 512)
         .png({ palette: true })
         .toBuffer(),
