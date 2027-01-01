@@ -9,7 +9,7 @@ const { scenes, icon, textured, recolor, BACKGROUND, TABLE, TABLE_Y, INK } =
     pathToFileURL(`${repo}/docs/design/kami-character/kami.mjs`).href
   );
 
-// This site's colors for her, used in the icons. The banner keeps the original ones.
+// This site's colors for her. Kami's own page (banner and icon) keeps the original ones.
 const colors = {
   hair: "#8f5a36",
   hairLight: "#b17a50",
@@ -20,6 +20,7 @@ const colors = {
 // Icon file → scene
 const icons = {
   kami: "mug",
+  favicon: "mug",
   about: "togo",
   writing: "book",
   certifications: "latte",
@@ -34,15 +35,18 @@ const icons = {
   projects: "moka",
 };
 await Promise.all(
-  Object.entries(icons).map(async ([file, scene]) =>
+  Object.entries(icons).map(async ([file, scene]) => {
+    const svg = icon(scene);
     writeFileSync(
       `${publicDir}/icons/${file}.png`,
-      await sharp(Buffer.from(recolor(icon(scene), colors)), { density: 144 })
+      await sharp(Buffer.from(file === "kami" ? svg : recolor(svg, colors)), {
+        density: 144,
+      })
         .resize(512, 512)
         .png({ palette: true })
         .toBuffer(),
-    ),
-  ),
+    );
+  }),
 );
 
 const text = async (content, weight, size) =>
