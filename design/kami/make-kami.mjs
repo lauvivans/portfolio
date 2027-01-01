@@ -4,10 +4,18 @@ import { pathToFileURL } from "node:url";
 import { sharp, fonts, publicDir, W, H, preview, trimmed } from "../lib.mjs";
 
 const repo = process.env.KAMI_REPO ?? `${import.meta.dirname}/../../../kami`;
-const { scenes, icon, textured, BACKGROUND, TABLE, TABLE_Y, INK } =
+const { scenes, icon, textured, recolor, BACKGROUND, TABLE, TABLE_Y, INK } =
   await import(
     pathToFileURL(`${repo}/docs/design/kami-character/kami.mjs`).href
   );
+
+// Kami's own page shows her as she is in the project. The other pages use this site's version.
+const colors = {
+  hair: "#8f5a36",
+  hairLight: "#b17a50",
+  skin: "#dd9a74",
+  skinShade: "#b97453",
+};
 
 // Icon file → scene
 const icons = {
@@ -29,7 +37,12 @@ await Promise.all(
   Object.entries(icons).map(async ([file, scene]) =>
     writeFileSync(
       `${publicDir}/icons/${file}.png`,
-      await sharp(Buffer.from(icon(scene)), { density: 144 })
+      await sharp(
+        Buffer.from(
+          file === "kami" ? icon(scene) : recolor(icon(scene), colors),
+        ),
+        { density: 144 },
+      )
         .resize(512, 512)
         .png({ palette: true })
         .toBuffer(),
