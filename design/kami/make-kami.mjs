@@ -15,7 +15,7 @@ const icons = {
   about: "togo",
   writing: "book",
   certifications: "latte",
-  college: "nap",
+  college: "pour",
   contact: "two",
   courses: "press",
   events: "iced",
