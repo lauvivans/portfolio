@@ -9,7 +9,7 @@ const { scenes, icon, textured, recolor, BACKGROUND, TABLE, TABLE_Y, INK } =
     pathToFileURL(`${repo}/docs/design/kami-character/kami.mjs`).href
   );
 
-// Kami's own page shows her as she is in the project. The other pages use this site's version.
+// This site's version of her: light brown hair and lighter skin.
 const colors = {
   hair: "#8f5a36",
   hairLight: "#b17a50",
@@ -37,12 +37,7 @@ await Promise.all(
   Object.entries(icons).map(async ([file, scene]) =>
     writeFileSync(
       `${publicDir}/icons/${file}.png`,
-      await sharp(
-        Buffer.from(
-          file === "kami" ? icon(scene) : recolor(icon(scene), colors),
-        ),
-        { density: 144 },
-      )
+      await sharp(Buffer.from(recolor(icon(scene), colors)), { density: 144 })
         .resize(512, 512)
         .png({ palette: true })
         .toBuffer(),
@@ -73,7 +68,7 @@ const x = 500;
 const y = 186;
 const tableTop = y + TABLE_Y * scale;
 const art =
-  `<g transform="translate(${x} ${y}) scale(${scale})">${scenes.mug()}</g>` +
+  `<g transform="translate(${x} ${y}) scale(${scale})">${recolor(scenes.mug(), colors)}</g>` +
   `<path d="M-10 ${tableTop}H${W + 10}V${H + 10}H-10Z" fill="${TABLE}"/>`;
 const gap = 26;
 const left = Math.round(x + 400 * scale + 14);
