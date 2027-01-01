@@ -9,7 +9,7 @@ const { scenes, icon, textured, recolor, BACKGROUND, TABLE, TABLE_Y, INK } =
     pathToFileURL(`${repo}/docs/design/kami-character/kami.mjs`).href
   );
 
-// This site's version of her: wavy light brown hair and lighter skin.
+// This site's version of her, for the icons: wavy light brown hair and lighter skin. The banner keeps the original.
 const colors = {
   hair: "#8f5a36",
   hairLight: "#b17a50",
@@ -113,7 +113,7 @@ const x = 500;
 const y = 186;
 const tableTop = y + TABLE_Y * scale;
 const art =
-  `<g transform="translate(${x} ${y}) scale(${scale})">${ours(scenes.mug())}</g>` +
+  `<g transform="translate(${x} ${y}) scale(${scale})">${scenes.mug()}</g>` +
   `<path d="M-10 ${tableTop}H${W + 10}V${H + 10}H-10Z" fill="${TABLE}"/>`;
 const gap = 26;
 const left = Math.round(x + 400 * scale + 14);
