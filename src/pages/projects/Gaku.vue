@@ -1,5 +1,11 @@
 <script setup lang="ts">
-import { Text, Heading, BulletItem, BulletList } from "@lauvivans/kami";
+import {
+  Text,
+  Heading,
+  BulletItem,
+  BulletList,
+  LinkMention,
+} from "@lauvivans/kami";
 </script>
 
 <template>
@@ -12,8 +18,7 @@ import { Text, Heading, BulletItem, BulletList } from "@lauvivans/kami";
   <Text
     >Its character, also called Gaku, is a girl drawn in ink with round glasses
     and a coffee mug. She comments on what is pending and changes mode with the
-    study rhythm, and each mode brings a ghost that stands for the feeling
-    behind it.</Text
+    study rhythm: responsible, tired, anxious, lazy, proud or focused.</Text
   >
 
   <Heading :level="2">Reasons</Heading>
@@ -28,8 +33,8 @@ import { Text, Heading, BulletItem, BulletList } from "@lauvivans/kami";
 
   <BulletList>
     <BulletItem
-      >Designed the interface and the character in an HTML prototype, with a
-      hand-drawn look made with rough.js</BulletItem
+      >Designed the interface and the character in HTML pages, with a hand-drawn
+      look made with rough.js</BulletItem
     >
     <BulletItem
       >Built the app with React Router in framework mode on Cloudflare Workers,
@@ -54,7 +59,9 @@ import { Text, Heading, BulletItem, BulletList } from "@lauvivans/kami";
   <Heading :level="4">Where you can access</Heading>
 
   <Text
-    >Gaku is in development and not open to the public yet. The link comes here
-    once its landing page is live.</Text
+    >The landing page is live. The app itself is in development and not open to
+    the public yet.</Text
   >
+
+  <LinkMention href="https://gaku.arualvivan.com" emoji="☕">Gaku</LinkMention>
 </template>

@@ -1,5 +1,5 @@
-// Gaku banner and icon, drawn by the mascot code of Gaku's platform prototype
-// (docs/prototypes/platform in the Gaku repository, path in GAKU_REPO).
+// Gaku banner and icon, from Gaku's design source
+// (design/ in the Gaku repository, path in GAKU_REPO).
 // Optional argument: the mode whose face she shows (default responsible).
 import { readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -11,20 +11,20 @@ const rough = createRequire(import.meta.url)("roughjs");
 const GAKU = process.env.GAKU_REPO;
 if (!GAKU)
   throw new Error("Set GAKU_REPO to a local clone of the Gaku repository");
-const PROTO = `${GAKU}/docs/prototypes/platform`;
+const DESIGN = `${GAKU}/design`;
 
-// mascot.ts is a browser script: it puts { MODES, girl, ghost } on window.
+// mascot.ts is a browser script: it puts { MODES, girl } on window.
 globalThis.window = globalThis;
-await import(pathToFileURL(`${PROTO}/src/mascot.ts`).href);
-const { MODES, girl, ghost } = globalThis.GakuMascot;
+await import(pathToFileURL(`${DESIGN}/src/mascot.ts`).href);
+const { MODES, girl } = globalThis.GakuMascot;
 const mode = process.argv[2] ?? "responsible";
 if (!(mode in MODES))
   throw new Error(`Unknown mode ${mode}: ${Object.keys(MODES).join(", ")}`);
 
-// Light theme tokens from the prototype's tokens.css (the first value of each name is the light one).
+// Light theme tokens from the design's tokens.css (the first value of each name is the light one).
 const tokens = {};
 for (const [, name, value] of readFileSync(
-  `${PROTO}/tokens.css`,
+  `${DESIGN}/tokens.css`,
   "utf8",
 ).matchAll(/(--[\w-]+):\s*([^;]+);/g))
   tokens[name] ??= value.trim();
@@ -41,9 +41,9 @@ const T = {
 };
 
 // mascot.css with its variables filled in: the SVG renderer has no CSS variables.
-const style = `<style>${resolve(readFileSync(`${PROTO}/mascot.css`, "utf8"))}</style>`;
+const style = `<style>${resolve(readFileSync(`${DESIGN}/mascot.css`, "utf8"))}</style>`;
 
-// The filters sketch.ts injects into the page: "ink-mascot" scratches the black lines, "sketch" wobbles the ghost.
+// The filter sketch.ts injects into the page to scratch the black lines.
 const filters = `<defs>
   <filter id="ink-mascot" filterUnits="userSpaceOnUse" x="-10" y="-10" width="220" height="250">
     <feTurbulence type="fractalNoise" baseFrequency="0.22" numOctaves="1" seed="7" result="grain"/>
@@ -52,14 +52,10 @@ const filters = `<defs>
     <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="2" result="warp"/>
     <feDisplacementMap in="scratched" in2="warp" scale="2.5" xChannelSelector="R" yChannelSelector="G"/>
   </filter>
-  <filter id="sketch">
-    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/>
-    <feDisplacementMap in="SourceGraphic" scale="2.6"/>
-  </filter>
 </defs>`;
 
 // sketch.ts roughen() without a DOM: every [data-rough] shape becomes rough.js paths,
-// with the same seeds (in document order) and options, so the ink line matches the prototype.
+// with the same seeds (in document order) and options, so the ink line matches the design.
 const gen = rough.generator();
 function roughen(svg) {
   let i = 0;
@@ -107,37 +103,21 @@ const inner = (svg) =>
   );
 const figure = inner(roughen(girl(mode)));
 
-// The ghost sits by her head as on the prototype's mascot stage: a 64px ghost at -42px, -6px of a 170px figure.
-const k = 200 / 170;
-const g = ghost(mode);
-const ghostVB = g.match(/viewBox="([^"]+)"/)[1];
-const ghostW = 64 * k;
-const ghostSvg = `<g filter="url(#sketch)"><svg x="${-42 * k}" y="${-6 * k}" width="${ghostW}" height="${(ghostW * 82) / 78}" viewBox="${ghostVB}" overflow="visible">${resolve(inner(g))}</svg></g>`;
-
-// Banner figure: girl, frame and ghost. Icon: the girl alone, without the frame, which follows the page theme.
-const svgDoc = (viewBox, width, height, body) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="${viewBox}">${style}${filters}${body}</svg>`;
-
-const ICON = 200;
-const icon = svgDoc(
-  "4 44 192 194",
-  ICON,
-  ICON,
-  figure.replace(/<circle[^>]*class="m-frame"\/>/, ""),
+// Icon: Gaku's own favicon. The root needs a size, or the page title shows it 0px wide.
+writeFileSync(
+  `${publicDir}/icons/gaku.svg`,
+  readFileSync(`${DESIGN}/favicon.svg`, "utf8")
+    .replaceAll("\r\n", "\n")
+    .replace("<svg ", '<svg width="200" height="200" '),
 );
-writeFileSync(`${publicDir}/icons/gaku.svg`, `${icon}\n`);
 
-const FIG_VB = { x: -58, y: 4, w: 234, h: 236 };
-const FIG_H = 206;
+// Banner figure: the girl alone, as on Gaku's landing page.
+const FIG_VB = { x: 26, y: 44, w: 148, h: 192 };
+const FIG_H = 196;
 const FIG_W = Math.round((FIG_H * FIG_VB.w) / FIG_VB.h);
 const figPng = await sharp(
   Buffer.from(
-    svgDoc(
-      `${FIG_VB.x} ${FIG_VB.y} ${FIG_VB.w} ${FIG_VB.h}`,
-      FIG_W,
-      FIG_H,
-      ghostSvg + figure,
-    ),
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${FIG_W}" height="${FIG_H}" viewBox="${FIG_VB.x} ${FIG_VB.y} ${FIG_VB.w} ${FIG_VB.h}">${style}${filters}${figure}</svg>`,
   ),
   { density: 300 },
 )

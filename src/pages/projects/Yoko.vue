@@ -14,6 +14,11 @@ import {
     >In Yoko! you can track the amount of days since you performed an action,
     and also, how many days until a certain event.
   </Text>
+  <Text
+    >Its character, also called Yoko, is a girl in an octopus hoodie who runs a
+    haunted café, always with a little octopus by her side. The little octopus
+    alone is the logo.</Text
+  >
 
   <Heading :level="2">Reasons</Heading>
   <Text
@@ -46,9 +51,23 @@ import {
       >Integrate the project with react router to switch between countdown page
       and actions page</BulletItem
     >
+    <BulletItem
+      >Designed the next features (tasks, routines, notes, lists and mood) and
+      the design system in HTML pages, which work as the design
+      source</BulletItem
+    >
+    <BulletItem
+      >Drew Yoko, the little octopus and a character for each feature in code,
+      as SVG</BulletItem
+    >
+    <BulletItem>Built the help center with Astro Starlight</BulletItem>
   </BulletList>
 
   <Heading :level="4">Where you can access</Heading>
 
-  <LinkMention href="https://yoko.arualvivan.com" emoji="🐧">Yoko!</LinkMention>
+  <LinkMention href="https://yoko.arualvivan.com" emoji="🐙">Yoko!</LinkMention>
+
+  <LinkMention href="https://yoko.arualvivan.com/docs/" emoji="📖"
+    >Yoko! help center</LinkMention
+  >
 </template>

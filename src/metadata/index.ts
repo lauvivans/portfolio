@@ -17,6 +17,7 @@ import Yoko from "@/pages/projects/Yoko.vue";
 import Haru from "@/pages/projects/Haru.vue";
 import Gaku from "@/pages/projects/Gaku.vue";
 import Hoshi from "@/pages/projects/Hoshi.vue";
+import Kura from "@/pages/projects/Kura.vue";
 
 const metadata: IMetadata = {
   user: {
@@ -168,7 +169,7 @@ const metadata: IMetadata = {
       },
       component: Projects,
       path: "/projects",
-      pages: ["kami", "yoko", "haru", "gaku", "hoshi"],
+      pages: ["kami", "yoko", "haru", "gaku", "hoshi", "kura"],
     },
     kami: {
       id: "kami",
@@ -176,16 +177,11 @@ const metadata: IMetadata = {
       component: Kami,
       parentPage: "projects",
       path: "/kami",
-      // Mascot stickers by Paula Lee (Flaticon coffee shop pack), credited as the license asks
       banner: {
         path: "/banners/kami.webp",
-        author: "Paula Lee",
-        link: "https://www.flaticon.com/free-sticker/drink_7465398",
       },
       icon: {
         path: "/icons/kami.png",
-        author: "Paula Lee",
-        link: "https://www.flaticon.com/free-sticker/drink_7465398",
       },
       databaseInfo: {
         Created: {
@@ -292,6 +288,29 @@ const metadata: IMetadata = {
         Tags: {
           icon: "code",
           value: ["JavaScript", "Supabase", "PostgreSQL"],
+        },
+      },
+    },
+    kura: {
+      id: "kura",
+      title: "Kura",
+      component: Kura,
+      parentPage: "projects",
+      path: "/kura",
+      banner: {
+        path: "/banners/kura.webp",
+      },
+      icon: {
+        path: "/icons/kura.svg",
+      },
+      databaseInfo: {
+        Created: {
+          icon: "clock",
+          value: "Dec 2026",
+        },
+        Tags: {
+          icon: "code",
+          value: ["HTML", "CSS", "JavaScript"],
         },
       },
     },

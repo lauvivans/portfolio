@@ -35,7 +35,7 @@ watch(windowWidth, (newWidth) => {
 <template>
   <Columns :number-of-columns="2" :col1-size="20" :col2-size="80">
     <Column v-if="!isMobile">
-      <Image src="/ebac.png" />
+      <Image src="/ebac.png" :zoomable="false" />
     </Column>
     <Column>
       <Text>Desenvolvimento Front-End do Zero ao Pro</Text>
@@ -79,7 +79,7 @@ watch(windowWidth, (newWidth) => {
 
   <Columns :number-of-columns="2" :col1-size="20" :col2-size="80">
     <Column v-if="!isMobile">
-      <Image src="/udemy.png" />
+      <Image src="/udemy.png" :zoomable="false" />
     </Column>
     <Column>
       <Text>JavaScript Unit Testing - The Practical Guide</Text>
@@ -122,7 +122,7 @@ watch(windowWidth, (newWidth) => {
 
   <Columns :number-of-columns="2" :col1-size="20" :col2-size="80">
     <Column v-if="!isMobile">
-      <Image src="/curso-em-video.webp" />
+      <Image src="/curso-em-video.webp" :zoomable="false" />
     </Column>
     <Column>
       <Text>PYTHON 3 - MUNDOS 1, 2, 3</Text>
