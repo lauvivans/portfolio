@@ -46,7 +46,7 @@ Each run also saves previews in `design/out/` (ignored by Git): what the banner 
 
 - Drawn by the design source in the Kami repository (`docs/design/kami-character/`): `kami.mjs` gives the character, her scenes and the colors. The script runs that code, so point `KAMI_REPO` only at a clone you trust.
 - Banner: Kami with her mug, at a table that runs along the whole width. Title "Kami" and tagline "Your notion-based portfolio builder" in Open Sans Bold and SemiBold.
-- Icons: the script writes Kami's icon and the icon of every other page that isn't a project, each one with a different coffee moment. The list in `make-kami.mjs` says which scene goes to which page. On this site she has light brown hair and lighter skin, set in `colors`; the original has dark hair.
+- Icons: the script writes Kami's icon and the icon of every other page that isn't a project, each one with a different coffee moment. The list in `make-kami.mjs` says which scene goes to which page. On this site she has wavy light brown hair, drawn by the script, and lighter skin, set in `colors`; the original has straight dark hair.
 
 ## Haru
 
